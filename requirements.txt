@@ -1,0 +1,3 @@
+# Hanya untuk grafik.py. Skrip perhitungan (run_all.py dan lainnya) tidak memerlukan paket apa pun.
+# Versi yang dipakai saat verifikasi dengan Python 3.12.5.
+matplotlib==3.10.0

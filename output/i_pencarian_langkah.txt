@@ -1,0 +1,20 @@
+Soal 1(i) - Hasil Uji Metode Pencarian Langkah
+Varian CGM: PR+; berhenti saat ||grad f||_2 <= 1e-6 atau 10000 iterasi
+Binary search: lebar interval < 1e-6. Armijo: alpha0 = 1, c1 = 1e-4, alpha <- 0.5 alpha.
+
+Uji  Metode        Iterasi  Eval f Eval grad      f akhir   ||grad||_2  Status
+------------------------------------------------------------------------------
+  1  Binary search      34       1       752   4.8308e-18   9.7436e-08  konvergen
+  1  Armijo           1124   11188      1125   4.6133e-14   9.6119e-07  konvergen
+  2  Binary search      33       1       732   7.8953e-18   1.3324e-08  konvergen
+  2  Armijo           1061   10549      1062   3.3676e-13   9.5096e-07  konvergen
+
+Ringkasan per metode (jumlah atas kedua titik awal):
+  Binary search konvergen 2/2, total evaluasi f+grad = 1486, total iterasi = 67, ||grad||_2 akhir terbesar = 9.7436e-08
+  Armijo        konvergen 2/2, total evaluasi f+grad = 23924, total iterasi = 2185, ||grad||_2 akhir terbesar = 9.6119e-07
+
+Aturan pemilihan: (1) uji konvergen terbanyak, (2) total evaluasi f+grad paling sedikit,
+(3) total iterasi paling sedikit, (4) ||grad||_2 akhir terbesar paling kecil.
+Metode terpilih untuk (ii) dan (iii): Binary search
+
+CSV: C:\Users\ehgoj\OneDrive\Documents\CSUI24\Semester5\Anum\TK2\tk2\1\output\i_pencarian_langkah.csv

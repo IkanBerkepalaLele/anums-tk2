@@ -1,0 +1,25 @@
+Soal 1(iii) - Hasil Uji Varian CGM dan Quasi-Newton
+Metode pencarian langkah: Binary search; x* = (1, 1)
+
+Uji  Algoritma    Varian x akhir                                f akhir  ||grad||_2  ||x-x*||_2 Iterasi  Status
+---------------------------------------------------------------------------------------------------------------
+  1  CGM          FR     (1.0000001388, 1.0000002787)        1.9378e-14  2.4534e-07  3.1134e-07      35  konvergen
+  1  CGM          PR+    (0.9999999996, 0.9999999994)        4.8308e-18  9.7436e-08  6.8424e-10      34  konvergen
+  1  Quasi-Newton BFGS   (0.9999999882, 0.9999999778)        3.0027e-16  5.9037e-07  2.5160e-08      13  konvergen
+  1  Quasi-Newton DFP    (0.9999999883, 0.9999999778)        2.9970e-16  5.8973e-07  2.5141e-08      13  konvergen
+  2  CGM          FR     (1.0000000759, 1.0000001526)        5.8323e-15  2.5483e-07  1.7046e-07    3938  konvergen
+  2  CGM          PR+    (1.0000000028, 1.0000000056)        7.8953e-18  1.3324e-08  6.2539e-09      33  konvergen
+  2  Quasi-Newton BFGS   (1.0000000001, 1.0000000003)        2.4465e-19  2.0814e-08  3.7768e-10      40  konvergen
+  2  Quasi-Newton DFP    (1.0000000003, 1.0000000007)        1.0460e-18  4.3297e-08  7.4403e-10      40  konvergen
+
+Informasi tambahan (tidak diminta di tabel, berguna untuk analisis):
+  Uji 1 CGM          FR    eval f =      1, eval grad =    771, restart arah = 0, skip update B = 0
+  Uji 1 CGM          PR+   eval f =      1, eval grad =    752, restart arah = 0, skip update B = 0
+  Uji 1 Quasi-Newton BFGS  eval f =      1, eval grad =    308, restart arah = 0, skip update B = 0
+  Uji 1 Quasi-Newton DFP   eval f =      1, eval grad =    352, restart arah = 0, skip update B = 0
+  Uji 2 CGM          FR    eval f =      1, eval grad =  86637, restart arah = 6, skip update B = 0
+  Uji 2 CGM          PR+   eval f =      1, eval grad =    732, restart arah = 0, skip update B = 0
+  Uji 2 Quasi-Newton BFGS  eval f =      1, eval grad =    942, restart arah = 0, skip update B = 0
+  Uji 2 Quasi-Newton DFP   eval f =      1, eval grad =   1234, restart arah = 0, skip update B = 0
+
+CSV: C:\Users\ehgoj\OneDrive\Documents\CSUI24\Semester5\Anum\TK2\tk2\1\output\iii_perbandingan_varian.csv
