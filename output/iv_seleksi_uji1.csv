@@ -1,0 +1,3 @@
+algoritma,varian_terpilih,akurasi_setara,iterasi,evaluasi_f,evaluasi_grad,f_akhir,grad_norm_akhir,jarak_ke_min_akhir
+CGM,PR+,False,34,1,752,4.830818839129e-18,9.743554809400e-08,6.842421270128e-10
+Quasi-Newton,BFGS,True,13,1,308,3.002719408575e-16,5.903710235491e-07,2.515983980865e-08

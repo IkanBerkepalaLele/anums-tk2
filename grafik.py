@@ -14,6 +14,7 @@ from line_search import NAMA_LINE_SEARCH
 from pencarian_langkah import DEFAULT_OUTPUT_DIR, jalankan_uji_i, pilih_metode 
 from perbandingan_varian import jalankan_uji_iii 
 from rosenbrock import TITIK_AWAL, X_STAR, rosenbrock  
+from visualisasi import gambar_iv_gradnorm, gambar_iv_lintasan, jalankan_uji_iv
 
 DPI = 200
 WARNA_LS = {"binary": "tab:blue", "armijo": "tab:orange"}
@@ -159,7 +160,7 @@ def gambar_iii_konvergensi(hasil_iii, line_search: str, out: Path) -> None:
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Grafik pendukung soal 1(i)-(iii).")
+    parser = argparse.ArgumentParser(description="Grafik pendukung soal 1(i)-(iv).")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     args = parser.parse_args(argv)
     out = args.output_dir
@@ -168,6 +169,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     hasil_i = jalankan_uji_i()
     terpilih = pilih_metode(hasil_i)
     hasil_iii = jalankan_uji_iii(terpilih)
+    _, terpilih_iv, _ = jalankan_uji_iv(terpilih)
 
     print(f"Membuat grafik di {out.resolve()}")
     gambar_i_gradnorm(hasil_i, out)
@@ -175,6 +177,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     gambar_i_alpha(hasil_i, out)
     gambar_iii_ringkasan(hasil_iii, terpilih, out)
     gambar_iii_konvergensi(hasil_iii, terpilih, out)
+    gambar_iv_lintasan(terpilih_iv, out)
+    gambar_iv_gradnorm(terpilih_iv, out)
 
 
 if __name__ == "__main__":

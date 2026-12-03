@@ -1,4 +1,4 @@
-# TK 2 Analisis Numerik, Soal 1 (i)-(iii): Optimisasi Rosenbrock
+# TK 2 Analisis Numerik, Soal 1 (i)-(iv): Optimisasi Rosenbrock
 
 Program meminimumkan `f(x, y) = 100(y - x^2)^2 + (1 - x)^2` dengan Conjugate
 Gradient Method (CGM) dan Quasi-Newton dari titik awal uji 1 `(-1.2, 1)` dan
@@ -11,9 +11,9 @@ Perhitungan tidak memakai pustaka eksternal sama sekali, termasuk NumPy dan
 SciPy. Kode perhitungan hanya mengimpor modul standar Python (`math`,
 `dataclasses`, `argparse`, `csv`, `pathlib`, `io`, `contextlib`,
 `collections.abc`) untuk aritmetika skalar, argumen baris perintah, dan
-penulisan file. Satu-satunya pustaka eksternal adalah Matplotlib di
-`grafik.py`, dan pustaka itu hanya dipakai untuk menggambar hasil yang sudah
-dihitung.
+penulisan file. Pustaka eksternal (`matplotlib` dan `numpy`) hanya dipakai di
+`grafik.py` dan fungsi plotting `visualisasi.py` untuk menggambar kontur dan
+grafik hasil yang sudah dihitung.
 
 Semua algoritma diimplementasikan sendiri dengan loop Python:
 
@@ -27,7 +27,7 @@ Semua algoritma diimplementasikan sendiri dengan loop Python:
 
 Pemeriksaan cepat: `Select-String -Path tk2/1/*.py -Pattern "numpy|scipy|linalg"`
 (PowerShell) atau `grep -nE "numpy|scipy|linalg" tk2/1/*.py` (Linux/macOS)
-hanya menemukan teks dokumentasi, tidak ada import.
+tidak menemukan import pustaka aljabar linear pada modul perhitungan.
 
 ## Isi paket kode
 
@@ -39,15 +39,16 @@ hanya menemukan teks dokumentasi, tidak ada import.
 | `optimizers.py` | CGM (FR, PR+), Quasi-Newton (BFGS, DFP), dan loop optimisasi. |
 | `pencarian_langkah.py` | Butir (i): CGM PR+ dengan kedua metode langkah, tabel hasil, dan pemilihan metode. |
 | `perbandingan_varian.py` | Butir (ii)-(iii): empat varian pada kedua titik awal dan tabel perbandingan. |
-| `run_all.py` | Menjalankan (i) lalu (iii), kemudian menyimpan keluaran ke `output/`. |
-| `grafik.py` | Grafik pendukung laporan untuk butir (i) dan (iii). |
-| `requirements.txt` | Matplotlib, hanya untuk `grafik.py`. |
+| `visualisasi.py` | Butir (iv): evaluasi kesetaraan akurasi, seleksi varian Uji 1, plot lintasan kontur log, dan kurva norma gradien. |
+| `run_all.py` | Menjalankan (i), (iii), lalu (iv), kemudian menyimpan keluaran teks dan CSV ke `output/`. |
+| `grafik.py` | Grafik pendukung laporan untuk butir (i), (iii), dan (iv). |
+| `requirements.txt` | Matplotlib dan NumPy, hanya untuk pembuatan grafik. |
 
 ## Persiapan
 
 Gunakan Python 3.10 atau lebih baru (diuji dengan Python 3.12.5 di Windows).
 Skrip perhitungan tidak memerlukan paket apa pun. Untuk membuat grafik, pasang
-Matplotlib dari folder yang berisi `tk2/`:
+dependensi pada `requirements.txt` dari folder yang berisi `tk2/`:
 
 ```bash
 python -m pip install -r tk2/1/requirements.txt
@@ -74,19 +75,20 @@ Per butir:
 python -B tk2/1/pencarian_langkah.py                          # butir (i)
 python -B tk2/1/perbandingan_varian.py                        # butir (ii)-(iii), metode langkah dari (i)
 python -B tk2/1/perbandingan_varian.py --line-search armijo   # paksa metode langkah tertentu
+python -B tk2/1/visualisasi.py                                # butir (iv), seleksi varian Uji 1 dan grafik (iv)
 ```
 
 Pilihan `--line-search` adalah `auto` (default, memakai hasil butir i),
 `binary`, atau `armijo`. Semua skrip menerima `--output-dir PATH`.
 
-Grafik (memerlukan Matplotlib):
+Grafik lengkap butir (i), (iii), dan (iv) (memerlukan Matplotlib dan NumPy):
 
 ```bash
 python -B tk2/1/grafik.py
 ```
 
-`grafik.py` menjalankan ulang perhitungan butir (i) dan (iii) sendiri, sehingga
-tidak bergantung pada `run_all.py`.
+`grafik.py` menjalankan ulang perhitungan butir (i), (iii), dan (iv) sendiri,
+sehingga tidak bergantung pada `run_all.py`.
 
 ## Keluaran
 
@@ -99,15 +101,19 @@ file dengan nama yang sama.
 | `i_pencarian_langkah.csv` | Data tabel (i) dengan presisi penuh, ditambah titik akhir, status, dan jumlah restart. |
 | `iii_perbandingan_varian.txt` | Tabel "Hasil Uji Varian CGM dan Quasi-Newton" serta jumlah evaluasi tiap varian. |
 | `iii_perbandingan_varian.csv` | Data tabel (iii) dengan presisi penuh, ditambah jumlah evaluasi, restart, dan pembaruan B yang dilewati. |
+| `iv_seleksi_uji1.txt` | Ringkasan evaluasi kesetaraan akurasi dan alasan pemilihan varian Uji 1. |
+| `iv_seleksi_uji1.csv` | Data seleksi varian Uji 1 (CGM PR+ dan QN BFGS) dengan presisi penuh. |
 | `i_gradnorm.png` | `||grad f(x_k)||_2` per iterasi, CGM PR+ dengan binary search dan Armijo. |
 | `i_evaluasi.png` | Iterasi, evaluasi f, dan evaluasi grad f untuk kedua metode langkah. |
 | `i_alpha.png` | Panjang langkah `alpha_k` per iterasi dan iterasi restart pada Armijo. |
 | `iii_ringkasan.png` | Iterasi, evaluasi grad f, dan `||x - x*||_2` akhir keempat varian. |
 | `iii_konvergensi.png` | `||x_k - x*||_2` dan `f(x_k)` per iterasi untuk keempat varian. |
+| `iv_lintasan.png` | Lintasan `x_k` pada kontur Rosenbrock berskala logaritmik untuk CGM PR+ dan QN BFGS pada Uji 1. |
+| `iv_gradnorm.png` | Norma gradien `||grad f(x_k)||_2` (skala log) terhadap iterasi `k` untuk kedua varian terpilih Uji 1. |
 
-`pencarian_langkah.py` dan `perbandingan_varian.py` yang dijalankan sendiri
-mencetak tabel ke terminal dan hanya menyimpan file CSV. File `.txt` dibuat
-oleh `run_all.py`.
+`pencarian_langkah.py`, `perbandingan_varian.py`, dan `visualisasi.py` yang
+dijalankan sendiri mencetak tabel ke terminal dan menyimpan file CSV. File
+`.txt` dibuat oleh `run_all.py`.
 
 ## Rincian metode
 
@@ -163,11 +169,20 @@ Ada dua pengaman, dan setiap kali dipakai tercatat di CSV:
   dilewati agar B tetap definit positif. Pada hasil acuan, hal ini tidak
   pernah terjadi.
 
-### Butir (iii): tabel perbandingan
+### Butir (iii) dan (iv): tabel perbandingan serta visualisasi Uji 1
 
-Tabel memuat x akhir, f akhir, `||grad f||_2` akhir, `||x - x*||_2` dengan
-`x* = (1, 1)`, dan jumlah iterasi. Satu iterasi adalah satu pembaruan
+Tabel butir (iii) memuat x akhir, f akhir, `||grad f||_2` akhir, `||x - x*||_2`
+dengan `x* = (1, 1)`, dan jumlah iterasi. Satu iterasi adalah satu pembaruan
 `x_{k+1} = x_k + alpha_k d_k`.
+
+Pada butir (iv), satu varian terbaik dipilih untuk tiap algoritma pada Uji 1
+`x_0 = (-1.2, 1)`. Dua varian dinilai setara akurasinya apabila sama-sama
+konvergen dan selisih relatif `||x_akhir - x*||_2` maupun `f_akhir` tidak
+melebihi 5%. Pada CGM, PR+ terpilih karena galat akhirnya jauh lebih kecil
+(`6.8424e-10` vs `3.1134e-07`) dengan iterasi lebih sedikit (`34` vs `35`).
+Pada Quasi-Newton, BFGS dan DFP setara secara akurasi (selisih relatif
+`0.076%`) dan iterasi (`13` iterasi), sehingga BFGS dipilih berdasarkan jumlah
+evaluasi gradien yang lebih sedikit (`308` vs `352`).
 
 ## Hasil acuan
 
@@ -205,9 +220,10 @@ Butir (iii), memakai binary search:
 ## Jika program gagal dijalankan
 
 - **`ModuleNotFoundError` untuk `helper`, `rosenbrock`, `line_search`, atau
-  `optimizers`**: pastikan kedelapan file Python berada bersama di folder `tk2/1`.
-- **`ModuleNotFoundError: matplotlib`** saat menjalankan `grafik.py`: pasang
-  `requirements.txt` dengan interpreter yang sama. Skrip lain tetap berjalan
-  tanpa Matplotlib.
+  `optimizers`**: pastikan seluruh file Python berada bersama di
+  folder `tk2/1`.
+- **`ModuleNotFoundError: matplotlib` atau `numpy`** saat menjalankan `grafik.py`
+  atau `visualisasi.py`: pasang `requirements.txt` dengan interpreter yang sama.
+  Skrip perhitungan lain tetap berjalan tanpa paket eksternal.
 - **`SyntaxError` atau `TypeError` pada anotasi tipe**: gunakan Python 3.10
   atau lebih baru.

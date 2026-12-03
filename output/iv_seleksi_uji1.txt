@@ -1,0 +1,15 @@
+Metode pencarian langkah: Binary search
+Titik awal Uji 1        : (-1.2, 1)
+
+Algoritma      Varian     Iter   Eval f   Eval gf        f akhir   ||grad f||_2   ||x - x*||_2
+---------------------------------------------------------------------------------------------
+CGM            FR           35        1       771   1.937843e-14   2.453389e-07   3.113446e-07
+CGM            PR+          34        1       752   4.830819e-18   9.743555e-08   6.842421e-10
+Quasi-Newton   BFGS         13        1       308   3.002719e-16   5.903710e-07   2.515984e-08
+Quasi-Newton   DFP          13        1       352   2.996999e-16   5.897271e-07   2.514063e-08
+
+Keputusan seleksi varian Uji 1:
+- CGM -> PR+ (setara=False)
+  Akurasi akhir tidak setara; dipilih PR+ karena galat ||x - x*||_2 (6.8424e-10) dan ||grad f||_2 (9.7436e-08) lebih kecil serta iterasi lebih sedikit (34 iterasi).
+- Quasi-Newton -> BFGS (setara=True)
+  Akurasi akhir setara (selisih relatif ||x - x*||_2 <= 5%); dipilih BFGS berdasarkan iterasi minimum (13 iterasi) dan evaluasi gradien paling sedikit (308 evaluasi).
